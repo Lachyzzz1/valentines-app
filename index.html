@@ -123,6 +123,8 @@
             <button class="no" id="noBtn">No 😢</button>
         </div>
 
+        <img id="yesGif" src="./mort.gif" alt="Happy dance" style="display:none; width:220px; margin-top:15px;" />
+
         <div id="message"></div>
     </div>
 
@@ -147,7 +149,8 @@
         noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveNoButton(); }, { passive: false });
 
         function sayYes() {
-            document.getElementById("message").textContent = "YAYYY 💘 See you on Valentine’s 😘";
+            document.getElementById("message").textContent = "I Love you ya Nonce 😘";
+            document.getElementById("yesGif").style.display = "block";
             launchConfetti();
         }
 
