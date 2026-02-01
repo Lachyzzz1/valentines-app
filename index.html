@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,60 +7,70 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: url("./Background.HEIC") center/cover no-repeat fixed;
+            background: url("./Background.jpg") center/cover no-repeat fixed;
             height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0;
             overflow: hidden;
+            background-color: #000; /* Fallback color */
         }
 
         .collage {
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             z-index: 0;
             display: grid;
             gap: 8px;
             padding: 10px;
+            box-sizing: border-box;
             background: #000;
-
-            /* phone-first: lots of small tiles */
-            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-            grid-auto-rows: 110px;
+            
+            /* 4x4 grid for 16 images */
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 1fr);
         }
 
         .collage img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            /* no stretching */
             object-position: center;
-            border-radius: 14px;
+            border-radius: 8px;
+            display: block; /* Remove inline gaps */
         }
 
         @media (min-width: 900px) {
             .collage {
+                gap: 12px;
+                padding: 20px;
                 grid-template-columns: repeat(4, 1fr);
-                grid-auto-rows: 1fr;
+                grid-template-rows: repeat(4, 1fr);
+            }
+            
+            .collage img {
+                border-radius: 12px;
             }
         }
 
         .card {
-            background: rgba(0, 0, 0, 0.35);
-            /* darker glass so text reads */
+            background: rgba(0, 0, 0, 0.65); /* Darker for better contrast */
             color: white;
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-
             padding: 32px 22px;
             border-radius: 22px;
             text-align: center;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
             width: min(420px, 90vw);
             position: relative;
             z-index: 2;
             border: 1px solid rgba(255, 255, 255, 0.25);
+            margin: 20px; /* Prevent touching edges */
         }
 
         p {
@@ -87,6 +96,7 @@
             cursor: pointer;
             transition: transform 0.08s ease;
             user-select: none;
+            min-width: 100px;
         }
 
         button:active {
@@ -113,7 +123,7 @@
         }
 
         .hearts {
-            position: absolute;
+            position: fixed;
             inset: 0;
             z-index: 1;
             pointer-events: none;
@@ -142,41 +152,36 @@
         }
     </style>
 </head>
-
 <body>
-
     <!-- Background collage (16 images) -->
     <div class="collage">
-        <img src="./photos/1.JPG" alt="">
-        <img src="./photos/2.JPG" alt="">
-        <img src="./photos/3.JPG" alt="">
-        <img src="./photos/4.JPG" alt="">
-        <img src="./photos/5.JPG" alt="">
-        <img src="./photos/6.JPG" alt="">
-        <img src="./photos/7.JPG" alt="">
-        <img src="./photos/8.JPG" alt="">
-        <img src="./photos/9.JPG" alt="">
-        <img src="./photos/10.JPG" alt="">
-        <img src="./photos/11.JPG" alt="">
-        <img src="./photos/12.JPG" alt="">
-        <img src="./photos/13.JPG" alt="">
-        <img src="./photos/14.JPG" alt="">
-        <img src="./photos/15.JPG" alt="">
-        <img src="./photos/16.JPG" alt="">
+        <img src="./photos/1.JPG" alt="Photo 1">
+        <img src="./photos/2.JPG" alt="Photo 2">
+        <img src="./photos/3.JPG" alt="Photo 3">
+        <img src="./photos/4.JPG" alt="Photo 4">
+        <img src="./photos/5.JPG" alt="Photo 5">
+        <img src="./photos/6.JPG" alt="Photo 6">
+        <img src="./photos/7.JPG" alt="Photo 7">
+        <img src="./photos/8.JPG" alt="Photo 8">
+        <img src="./photos/9.JPG" alt="Photo 9">
+        <img src="./photos/10.JPG" alt="Photo 10">
+        <img src="./photos/11.JPG" alt="Photo 11">
+        <img src="./photos/12.JPG" alt="Photo 12">
+        <img src="./photos/13.JPG" alt="Photo 13">
+        <img src="./photos/14.JPG" alt="Photo 14">
+        <img src="./photos/15.JPG" alt="Photo 15">
+        <img src="./photos/16.JPG" alt="Photo 16">
     </div>
     <div class="hearts"></div>
 
     <div class="card">
         <h1>Will you be my Valentine? 💖</h1>
-        <p>I made you a tiny app because I’m obsessed with you 😌</p>
-
+        <p>I made you a tiny app because I'm obsessed with you 😌</p>
         <div class="btns">
             <button class="yes" onclick="sayYes()">Yes 💕</button>
             <button class="no" id="noBtn">No 😢</button>
         </div>
-
         <img id="yesGif" src="./mort.gif" alt="Happy dance" style="display:none; width:220px; margin-top:15px;" />
-
         <div id="message"></div>
     </div>
 
@@ -184,26 +189,31 @@
         const noBtn = document.getElementById("noBtn");
 
         function moveNoButton() {
-            // Move within viewport bounds
-            noBtn.style.position = "fixed";
             const padding = 20;
             const maxX = window.innerWidth - noBtn.offsetWidth - padding;
             const maxY = window.innerHeight - noBtn.offsetHeight - padding;
-
             const x = Math.max(padding, Math.random() * maxX);
             const y = Math.max(padding, Math.random() * maxY);
-
+            
+            noBtn.style.position = "fixed";
             noBtn.style.left = x + "px";
             noBtn.style.top = y + "px";
         }
 
         noBtn.addEventListener("mouseenter", moveNoButton);
-        noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveNoButton(); }, { passive: false });
+        noBtn.addEventListener("touchstart", (e) => { 
+            e.preventDefault(); 
+            moveNoButton(); 
+        }, { passive: false });
 
         function sayYes() {
             document.getElementById("message").textContent = "I Love you ya Nonce 😘";
             document.getElementById("yesGif").style.display = "block";
             launchConfetti();
+            // Reset no button position
+            noBtn.style.position = "";
+            noBtn.style.left = "";
+            noBtn.style.top = "";
         }
 
         function launchConfetti() {
@@ -216,11 +226,9 @@
                 piece.style.background = `hsl(${Math.floor(Math.random() * 360)}, 90%, 65%)`;
                 piece.style.animationDuration = (0.9 + Math.random() * 1.1) + "s";
                 document.body.appendChild(piece);
-
                 setTimeout(() => piece.remove(), 2000);
             }
         }
     </script>
 </body>
-
 </html>
